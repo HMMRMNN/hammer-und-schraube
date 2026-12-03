@@ -1,0 +1,264 @@
+/* Hammer & Schraube — Platzhalter-Website */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey: #999;
+  --tile: #f2f2f2;
+  --pad: 1.7rem;
+  --gutter: 1rem;
+  --radius: 1rem;
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", "Akkurat Mono", ui-monospace, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .45; }
+a:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+
+h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
+
+/* ---------- Typo ---------- */
+
+.t-head {
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+.t-sub {
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: -.025em;
+  font-weight: 300;
+}
+.caption {
+  font-family: var(--mono);
+  font-size: .8125rem;
+  line-height: 1.5;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.label {
+  font-family: var(--mono);
+  font-size: .5625rem;
+  letter-spacing: .02em;
+  color: var(--black);
+  display: block;
+  margin-bottom: .35em;
+}
+.spaced {
+  font-family: var(--mono);
+  font-size: .8125rem;
+  letter-spacing: .55em;
+  text-transform: uppercase;
+}
+.muted { color: var(--grey); }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: var(--pad) var(--pad) 1.1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 1.5rem;
+}
+
+.site-header .grid { align-items: start; }
+.brand { grid-column: span 3; display: flex; gap: .8rem; align-items: center; }
+.brand img { width: 3.4rem; height: auto; display: block; }
+.site-header .clock { grid-column: span 2; }
+.site-header .what { grid-column: span 3; }
+.site-header nav { grid-column: span 2; display: flex; flex-direction: column; }
+.site-header .contact { grid-column: span 2; display: flex; flex-direction: column; text-align: right; }
+
+/* ---------- Eintrag (Abschnitt) ---------- */
+
+main { padding: 0 var(--pad); }
+
+.entry { padding: 2.2rem 0 4.5rem; scroll-margin-top: 6rem; }
+.entry + .entry { border-top: 1px solid var(--black); padding-top: 1.1rem; }
+
+.entry-title { display: flex; justify-content: space-between; margin-bottom: 1.1rem; }
+
+/* Justierte Galerie: gleiche Zeilenhöhe, Breite nach Seitenverhältnis */
+.gallery {
+  display: flex;
+  gap: var(--gutter);
+  margin-bottom: var(--gutter);
+}
+.tile {
+  --ar: 1;
+  flex: var(--ar) 1 0;
+  aspect-ratio: var(--ar);
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  background: var(--tile);
+  display: grid;
+  place-items: center;
+}
+.tile svg { display: block; }
+.tile.black { background: var(--black); color: var(--white); }
+.tile .tag {
+  position: absolute;
+  left: 1rem;
+  bottom: .85rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+.tile.black .tag { color: var(--white); }
+
+.tile .shape { width: 46%; height: auto; aspect-ratio: 1; }
+
+.captions { margin-top: 1.2rem; }
+.captions .c2 { grid-column: span 2; }
+.captions .c3 { grid-column: span 3; }
+.captions .c4 { grid-column: span 4; }
+.captions .c5 { grid-column: span 5; }
+.captions .c6 { grid-column: span 6; }
+.captions .push { grid-column-end: -1; }
+
+/* ---------- Leistungen-Tabelle (angelehnt an den Briefbogen) ---------- */
+
+.table { border-top: 1px solid var(--black); }
+.table-head {
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--black);
+}
+.row {
+  padding: 1rem 0 1.3rem;
+  border-bottom: 1px solid var(--black);
+  align-items: baseline;
+}
+.row .num { grid-column: span 1; }
+.row .name { grid-column: span 4; }
+.row .desc { grid-column: span 4; }
+.row .items { grid-column: span 3; }
+.table-head .num { grid-column: span 1; }
+.table-head .name { grid-column: span 4; }
+.table-head .desc { grid-column: span 4; }
+.table-head .items { grid-column: span 3; }
+.row .items ul { list-style: none; margin: 0; padding: 0; }
+.row .items li::before { content: "– "; }
+
+/* ---------- Animationen ---------- */
+
+.turn { transform-origin: 50% 50%; animation: turn 9s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.strike { transform-origin: 50% 50%; animation: strike 2.4s cubic-bezier(.7, 0, .3, 1) infinite; }
+@keyframes strike {
+  0%, 62%, 100% { transform: scale(1); }
+  70% { transform: scale(.82); }
+  76% { transform: scale(1.04); }
+  84% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn, .strike { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 1.1rem var(--pad) var(--pad);
+  border-top: 1px solid var(--black);
+  margin: 0 var(--pad);
+  padding-left: 0;
+  padding-right: 0;
+}
+.site-footer .mail {
+  display: inline-block;
+  font-size: clamp(1.1rem, 6vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1;
+  margin: 3.5rem 0 4.5rem;
+  white-space: nowrap;
+}
+.site-footer .c3 { grid-column: span 3; }
+.site-footer .c3.push { grid-column-end: -1; text-align: right; }
+
+/* ---------- Unterseite (Impressum) ---------- */
+
+.doc { max-width: 46rem; padding: 3rem 0 5rem; }
+.doc h2 { margin: 2.2rem 0 .6rem; }
+.doc p { font-family: var(--mono); font-size: .875rem; line-height: 1.55; margin-bottom: .8rem; }
+
+/* ---------- Responsiv ---------- */
+
+@media (max-width: 1000px) {
+  .brand { grid-column: span 6; }
+  .site-header .clock { display: none; }
+  .site-header .what { display: none; }
+  .site-header nav { grid-column: span 3; }
+  .site-header .contact { grid-column: span 3; }
+  .captions .c2, .captions .c3 { grid-column: span 6; }
+  .captions .c4, .captions .c5, .captions .c6 { grid-column: span 12; }
+  .captions .push { grid-column-end: auto; }
+  .row .name { grid-column: span 11; }
+  .row .desc { grid-column: 2 / span 6; }
+  .row .items { grid-column: span 5; }
+  .table-head .desc, .table-head .items { display: none; }
+  .table-head .name { grid-column: span 11; }
+}
+
+@media (max-width: 640px) {
+  :root { --pad: 1rem; --gutter: .75rem; --radius: .75rem; }
+  .t-head, .t-sub { font-size: 1.4rem; }
+  .brand { grid-column: span 12; }
+  .site-header nav, .site-header .contact { display: none; }
+  .gallery { flex-wrap: wrap; }
+  .gallery .tile { flex: 1 1 100%; aspect-ratio: 1.5; }
+  .gallery.pair .tile,
+  .gallery.intro .tile.black { flex: 1 1 calc(50% - var(--gutter)); aspect-ratio: 1; }
+  .captions .c2, .captions .c3 { grid-column: span 12; }
+  .row .num { grid-column: span 2; }
+  .row .name { grid-column: span 10; }
+  .row .desc, .row .items { grid-column: 3 / span 10; }
+  .table-head .num { grid-column: span 2; }
+  .table-head .name { grid-column: span 10; }
+  .site-footer .c3, .site-footer .c3.push { grid-column: span 12; text-align: left; }
+}
